@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>VOCE É O AMOR DA MINHA VIDA?</title>
+<style>
+  body { font-family: sans-serif; background: pink; text-align: center; }
+  img { width: 200px; border-radius: 50%; margin-top: 20px; }
+  button { margin: 5px; padding: 10px; background: white; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; }
+  #tentarNovamente, #proximaPergunta { display: none; }
+</style>
+</head>
+<body>
+<h1>Quiz para Minha Esposa 💖</h1>
+
+<!-- Foto dela -->
+<img src="FOTO-DELA.jpg" alt="Minha Esposa Linda">
+
+<!-- Contador -->
+<p>Acertos: <span id="acertos">0</span> | Erros: <span id="erros">0</span></p>
+
+<div id="pergunta"></div>
+
+<p id="resultado"></p>
+
+<button id="tentarNovamente" onclick="reiniciar()">Tentar de novo 🔄</button>
+<button id="proximaPergunta" onclick="avancar()">Próxima pergunta ➡️</button>
+
+<script>
+const quiz = [
+  { pergunta: "Qual é a cor favorita???", opcoes: ["preto", "amarelo", "azul", "sou daltônica"], correta: "azul" },
+  { pergunta: "Qual é a comida que voce sempre compra???", opcoes: ["pizza", "sushi", "lasanha", "hamburger"], correta: "hamburger" },
+  { pergunta: "Qual foi a frase vergonhosa que voce disse no nosso primeiro beijo?", opcoes: ["aaaawnnn é diferente", "açai é bom", "tenho que ir cagar na praça", "pi pi pi 'som de caminhão dando ré'"], correta: "aaaawnnn é diferente" },
+  { pergunta: "Voce (infelizmente) saiu de qual buraco de rato?", opcoes: ["santo antonio da estação", "açailandia", "custelo do piaui", "debaixo da ponte"], correta: "custelo do piaui" },
+  { pergunta: "Voce ja beijou uma mulher na boca???", opcoes: ["sim", "nao", "talvez", "sim, sou de cdp"], correta: "sim, sou de cdp" }
+];
+
+let indice = 0, acertos = 0, erros = 0;
+
+function atualizarPlacar() {
+  document.getElementById("acertos").innerText = acertos;
+  document.getElementById("erros").innerText = erros;
+}
+
+function mostrarPergunta() {
+  const q = quiz[indice];
+  let html = `<p>${q.pergunta}</p>`;
+  q.opcoes.forEach(opcao => {
+    html += `<button onclick="resposta('${opcao}')">${opcao}</button>`;
+  });
+  document.getElementById("pergunta").innerHTML = html;
+  document.getElementById("resultado").innerText = "";
+  document.getElementById("tentarNovamente").style.display = "none";
+  document.getElementById("proximaPergunta").style.display = "none";
+}
+
+function resposta(opcao) {
+  const correta = quiz[indice].correta;
+  if(opcao === correta){
+    document.getElementById("resultado").innerText = "AI BB DELÍCIA ACERTOU PAPAI 😍";
+    document.getElementById("proximaPergunta").style.display = "inline-block";
+    acertos++;
+  } else {
+    document.getElementById("resultado").innerText = "Tem nem vergonha de mentir, tenta de novo!";
+    document.getElementById("tentarNovamente").style.display = "inline-block";
+    erros++;
+  }
+  atualizarPlacar();
+}
+
+function reiniciar() {
+  document.getElementById("resultado").innerText = "";
+  document.getElementById("tentarNovamente").style.display = "none";
+}
+
+function avancar() {
+  indice++;
+  if(indice < quiz.length){
+    mostrarPergunta();
+  } else {
+    let mensagemFinal = "", imagemFinal = "";
+    let total = acertos + erros;
+    let porcentagem = (acertos / total) * 100;
+
+    if(porcentagem >= 80){
+      mensagemFinal = "Você é o amor da minha vida ❤️";
+      imagemFinal = "amor.jpg";
+    } else if(porcentagem >= 50){
+      mensagemFinal = "Talvez seja... mas tenho duvidas! 😅";
+      imagemFinal = "duvidas.jpg";
+    } else {
+      mensagemFinal = "Saia daqui impostora! 🚫";
+      imagemFinal = "impostora.jpg";
+    }
+
+    document.getElementById("pergunta").innerHTML = `
+      <h2>Fim do quiz!</h2>
+      <p>${mensagemFinal}</p>
+      <p>Acertos: ${acertos} | Erros: ${erros} | Aproveitamento: ${porcentagem.toFixed(1)}%</p>
+      <img src="${imagemFinal}" alt="Resultado final">
+      <br><br>
+      <button onclick="resetarQuiz()">Jogar novamente 🔄</button>
+    `;
+    document.getElementById("resultado").innerText = "";
+    document.getElementById("tentarNovamente").style.display = "none";
+    document.getElementById("proximaPergunta").style.display = "none";
+  }
+}
+
+function resetarQuiz(){
+  indice = 0;
+  acertos = 0;
+  erros = 0;
+  atualizarPlacar();
+  mostrarPergunta();
+}
+
+mostrarPergunta();
+atualizarPlacar();
+</script>
+</body>
+</html>
